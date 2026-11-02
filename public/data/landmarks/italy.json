@@ -1,0 +1,25 @@
+{
+  "id": "italy",
+  "name": "Italy",
+  "bounds": {
+    "minLat": 36.45,
+    "maxLat": 47.29,
+    "minLon": 6.40,
+    "maxLon": 18.72
+  },
+  "viewBox": "0 0 800 700",
+  "landmarks": [
+    { "id": "colosseum", "name": "Colosseum", "lat": 41.89, "lon": 12.492, "svgX": 397, "svgY": 349, "hint": "Ancient stone amphitheatre where gladiators fought before Roman crowds" },
+    { "id": "leaning-tower", "name": "Leaning Tower of Pisa", "lat": 43.723, "lon": 10.397, "svgX": 296, "svgY": 230, "hint": "Marble bell tower famous for tilting on soft ground" },
+    { "id": "st-marks-basilica", "name": "St Mark's Basilica", "lat": 45.434, "lon": 12.339, "svgX": 389, "svgY": 120, "hint": "Golden-mosaic church on the main square of the city of canals" },
+    { "id": "florence-cathedral", "name": "Florence Cathedral", "lat": 43.769, "lon": 11.256, "svgX": 337, "svgY": 227, "hint": "Renaissance church crowned by Brunelleschi's giant brick dome" },
+    { "id": "milan-cathedral", "name": "Milan Cathedral", "lat": 45.464, "lon": 9.19, "svgX": 238, "svgY": 118, "hint": "Gothic church bristling with spires in the fashion capital" },
+    { "id": "pompeii", "name": "Pompeii", "lat": 40.821, "lon": 14.426, "svgX": 490, "svgY": 418, "hint": "Roman town frozen in ash when Vesuvius erupted in 79 AD" },
+    { "id": "mount-etna", "name": "Mount Etna", "lat": 37.751, "lon": 14.994, "svgX": 517, "svgY": 616, "hint": "Europe's tallest active volcano, smoking above an island's east coast" },
+    { "id": "valley-of-the-temples", "name": "Valley of the Temples", "lat": 37.29, "lon": 13.585, "svgX": 449, "svgY": 646, "hint": "Row of ancient Greek temples on a ridge near the southern coast" },
+    { "id": "sassi-di-matera", "name": "Sassi di Matera", "lat": 40.666, "lon": 16.604, "svgX": 594, "svgY": 428, "hint": "Ancient cave dwellings carved into a ravine in the south" },
+    { "id": "mont-blanc", "name": "Mont Blanc", "lat": 45.833, "lon": 6.865, "svgX": 126, "svgY": 94, "hint": "Highest peak in the Alps, on the border with France" },
+    { "id": "tre-cime", "name": "Tre Cime di Lavaredo", "lat": 46.618, "lon": 12.302, "svgX": 388, "svgY": 43, "hint": "Three jagged rock towers, symbol of the Dolomite mountains" },
+    { "id": "costa-smeralda", "name": "Costa Smeralda", "lat": 41.056, "lon": 9.513, "svgX": 253, "svgY": 403, "hint": "Glamorous emerald-water coastline on a big western island" }
+  ]
+}

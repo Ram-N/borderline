@@ -599,6 +599,48 @@
       "defaultDifficulty": 1
     },
     {
+      "id": "italy",
+      "label": "Italy",
+      "geojson": "scripts/geo-data/cities/italy_regions.geojson",
+      "featureNameProp": "name",
+      "fills": {
+        "Abruzzo": "#e8c8a8",
+        "Aosta Valley": "#e8c8a8",
+        "Apulia": "#d4c9a8",
+        "Basilicata": "#e8dfa8",
+        "Calabria": "#d4c8e8",
+        "Campania": "#b8d4a8",
+        "Emilia-Romagna": "#e8c8a8",
+        "Friuli-Venezia Giulia": "#d4c9a8",
+        "Lazio": "#e0b8b8",
+        "Liguria": "#b8d4a8",
+        "Lombardy": "#c8d4e8",
+        "Marche": "#d4c9a8",
+        "Molise": "#d4c8e8",
+        "Piedmont": "#e8d4c8",
+        "Sardinia": "#e8dfa8",
+        "Sicily": "#e0b8b8",
+        "Trentino-Alto Adige": "#e8d4c8",
+        "Tuscany": "#e8dfa8",
+        "Umbria": "#c8d4e8",
+        "Veneto": "#e0b8b8"
+      },
+      "palette": null,
+      "tolerance": 1,
+      "strokeWidth": null,
+      "maxLabels": null,
+      "hideLabels": ["Friuli-Venezia Giulia"],
+      "suppressFeatureLabels": false,
+      "customLabels": null,
+      "keepIslands": true,
+      "group": "Countries",
+      "gameModes": [
+        "pinpoint",
+        "match-the-map"
+      ],
+      "defaultDifficulty": 1
+    },
+    {
       "id": "africa_cities",
       "label": "African Cities",
       "geojson": null,
@@ -1257,6 +1299,170 @@
           "lat": -25.547,
           "lon": -54.588,
           "hint": "Border town beside famous thundering waterfalls"
+        }
+      ]
+    },
+    {
+      "id": "italy",
+      "label": "Italy",
+      "geojson": "scripts/geo-data/cities/italy_regions.geojson",
+      "featureNameProp": "name",
+      "featureFilter": null,
+      "nameOverrides": null,
+      "bounds": {
+        "minLat": 36.45,
+        "maxLat": 47.29,
+        "minLon": 6.4,
+        "maxLon": 18.72
+      },
+      "viewBox": "0 0 900 900",
+      "tolerance": 2,
+      "geoTolerance": 0.02,
+      "fills": null,
+      "palette": null,
+      "gameModes": [
+        "where-is-region"
+      ],
+      "cities": [
+        {
+          "id": "rome",
+          "name": "Rome",
+          "lat": 41.902,
+          "lon": 12.496,
+          "hint": "The Eternal City, capital of an ancient empire"
+        },
+        {
+          "id": "milan",
+          "name": "Milan",
+          "lat": 45.464,
+          "lon": 9.19,
+          "hint": "Northern capital of fashion and finance"
+        },
+        {
+          "id": "naples",
+          "name": "Naples",
+          "lat": 40.852,
+          "lon": 14.268,
+          "hint": "Bayside birthplace of pizza beneath Vesuvius"
+        },
+        {
+          "id": "turin",
+          "name": "Turin",
+          "lat": 45.07,
+          "lon": 7.687,
+          "hint": "Alpine-fringed home of Fiat and a famous shroud"
+        },
+        {
+          "id": "palermo",
+          "name": "Palermo",
+          "lat": 38.116,
+          "lon": 13.361,
+          "hint": "Island capital with Arab-Norman palaces and street food"
+        },
+        {
+          "id": "genoa",
+          "name": "Genoa",
+          "lat": 44.405,
+          "lon": 8.946,
+          "hint": "Old port city and birthplace of Columbus"
+        },
+        {
+          "id": "bologna",
+          "name": "Bologna",
+          "lat": 44.494,
+          "lon": 11.343,
+          "hint": "University city of porticoes and rich pasta sauce"
+        },
+        {
+          "id": "florence",
+          "name": "Florence",
+          "lat": 43.77,
+          "lon": 11.256,
+          "hint": "Cradle of the Renaissance on the Arno"
+        },
+        {
+          "id": "venice",
+          "name": "Venice",
+          "lat": 45.441,
+          "lon": 12.316,
+          "hint": "Lagoon city of canals and gondolas"
+        },
+        {
+          "id": "bari",
+          "name": "Bari",
+          "lat": 41.117,
+          "lon": 16.872,
+          "hint": "Adriatic port in the heel of the boot"
+        },
+        {
+          "id": "catania",
+          "name": "Catania",
+          "lat": 37.502,
+          "lon": 15.087,
+          "hint": "Lava-stone city at the foot of Etna"
+        },
+        {
+          "id": "verona",
+          "name": "Verona",
+          "lat": 45.438,
+          "lon": 10.992,
+          "hint": "Setting of Romeo and Juliet with a Roman arena"
+        },
+        {
+          "id": "trieste",
+          "name": "Trieste",
+          "lat": 45.65,
+          "lon": 13.777,
+          "hint": "Coffee-loving port on the Slovenian border"
+        },
+        {
+          "id": "cagliari",
+          "name": "Cagliari",
+          "lat": 39.223,
+          "lon": 9.122,
+          "hint": "Southern capital of a big Mediterranean island"
+        },
+        {
+          "id": "reggio-calabria",
+          "name": "Reggio Calabria",
+          "lat": 38.111,
+          "lon": 15.647,
+          "hint": "Toe-of-the-boot city facing Sicily across a strait"
+        },
+        {
+          "id": "perugia",
+          "name": "Perugia",
+          "lat": 43.111,
+          "lon": 12.389,
+          "hint": "Hilltop chocolate town in the green heart of Italy"
+        },
+        {
+          "id": "pisa",
+          "name": "Pisa",
+          "lat": 43.723,
+          "lon": 10.397,
+          "hint": "Tuscan town of a famously tilting tower"
+        },
+        {
+          "id": "trento",
+          "name": "Trento",
+          "lat": 46.067,
+          "lon": 11.121,
+          "hint": "Alpine valley city where a great Church council met"
+        },
+        {
+          "id": "ancona",
+          "name": "Ancona",
+          "lat": 43.616,
+          "lon": 13.519,
+          "hint": "Adriatic port on an elbow-shaped headland"
+        },
+        {
+          "id": "lecce",
+          "name": "Lecce",
+          "lat": 40.352,
+          "lon": 18.169,
+          "hint": "Baroque 'Florence of the South' near the heel's tip"
         }
       ]
     },

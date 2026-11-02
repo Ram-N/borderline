@@ -159,6 +159,13 @@ export const LANDMARK_MAP_CONFIG: Record<string, LandmarkMapConfig> = {
     "blankSvg": "/images/maps/brazil_blank.svg",
     "defaultDifficulty": 1
   },
+  "italy": {
+    "label": "Italy",
+    "dataUrl": "/data/landmarks/italy.json",
+    "labeledSvg": "/images/maps/italy_labeled.svg",
+    "blankSvg": "/images/maps/italy_blank.svg",
+    "defaultDifficulty": 1
+  },
   "africa_cities": {
     "label": "African Cities",
     "dataUrl": "/data/landmarks/africa_cities.json",
@@ -235,6 +242,12 @@ export const REGION_MAP_CONFIG: Record<string, RegionMapConfig> = {
     "dataUrl": "/data/regions/brazil.json",
     "boundariesSvg": "/images/maps/brazil_boundaries.svg",
     "outlineSvg": "/images/maps/brazil_outline.svg"
+  },
+  "italy": {
+    "label": "Italy",
+    "dataUrl": "/data/regions/italy.json",
+    "boundariesSvg": "/images/maps/italy_boundaries.svg",
+    "outlineSvg": "/images/maps/italy_outline.svg"
   },
   "europe": {
     "label": "Europe",
@@ -321,7 +334,8 @@ export const CITY_GROUPS: { label: string; keys: string[] }[] = [
       "spain",
       "japan",
       "usa",
-      "brazil"
+      "brazil",
+      "italy"
     ]
   },
   {
@@ -351,6 +365,10 @@ export const REGION_MAPS: { key: string; label: string }[] = [
   {
     "key": "brazil",
     "label": "Brazil"
+  },
+  {
+    "key": "italy",
+    "label": "Italy"
   },
   {
     "key": "europe",
