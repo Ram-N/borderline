@@ -1,7 +1,8 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useLocation, Link, Navigate } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
+import { api, type Stats } from '../lib/api';
+import { useAuth } from '../context/AuthContext';
 
 const DIFFICULTY_LABELS = ['Tourist', 'Traveler', 'Explorer', 'Cartographer', 'Diplomat'];
 
@@ -16,16 +17,15 @@ function scoreRating(score: number, total: number): { label: string; color: stri
 
 function DailyBreakdown({ results, score, correctAnswers }: { results: boolean[]; score: number; correctAnswers?: string[] }) {
   const [copied, setCopied] = useState(false);
+  const { user } = useAuth();
   const [streak, setStreak] = useState<number | null>(null);
 
   useEffect(() => {
-    supabase.rpc('get_user_stats').then(({ data }) => {
-      if (data) {
-        const d = data as unknown as { current_streak: number };
-        setStreak(d.current_streak);
-      }
-    });
-  }, []);
+    if (!user) return;
+    api<Stats>('/borderline/stats')
+      .then(d => setStreak(d.current_streak))
+      .catch(() => {});
+  }, [user]);
 
   const shareGrid = results.map((correct) => correct ? '\u{1f7e9}' : '\u{1f7e5}').join('');
   const now = new Date();

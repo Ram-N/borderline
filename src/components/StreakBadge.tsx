@@ -1,32 +1,19 @@
 import { useEffect, useState } from 'react';
-import { supabase } from '../lib/supabase';
-
-interface Stats {
-  current_streak: number;
-  max_streak: number;
-}
+import { api, type Stats } from '../lib/api';
 
 export default function StreakBadge() {
   const [stats, setStats] = useState<Stats | null>(null);
 
   function fetchStats() {
-    supabase.rpc('get_user_stats').then(({ data, error }) => {
-      if (error) {
-        console.error('get_user_stats error:', error);
-        return;
-      }
-      if (data) setStats(data as unknown as Stats);
-    });
+    api<Stats>('/borderline/stats')
+      .then(setStats)
+      .catch(err => console.error('stats error:', err));
   }
 
   useEffect(() => {
     fetchStats();
     window.addEventListener('streak-updated', fetchStats);
-    window.addEventListener('profile-ready', fetchStats);
-    return () => {
-      window.removeEventListener('streak-updated', fetchStats);
-      window.removeEventListener('profile-ready', fetchStats);
-    };
+    return () => window.removeEventListener('streak-updated', fetchStats);
   }, []);
 
   if (!stats || stats.current_streak === 0) return null;

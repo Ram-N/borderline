@@ -5,7 +5,6 @@ import PuzzlePlay from './routes/PuzzlePlay';
 import DailyPlay from './routes/DailyPlay';
 import Results from './routes/Results';
 import About from './routes/About';
-import AuthCallback from './routes/AuthCallback';
 import QaDashboard from './routes/qa/QaDashboard';
 import QaRenderSingle from './routes/qa/QaRenderSingle';
 import QaRenderBatch from './routes/qa/QaRenderBatch';
@@ -35,12 +34,9 @@ function AuthButton() {
   const { user, signInWithGoogle, signOut } = useAuth()
 
   if (user) {
-    const avatar = user.user_metadata?.avatar_url as string | undefined
-    const name = (user.user_metadata?.full_name ?? user.email ?? '') as string
     return (
       <div className='auth-user'>
-        {avatar && <img src={avatar} alt={name} className='auth-avatar' />}
-        <span className='auth-name'>{name.split(' ')[0]}</span>
+        <span className='auth-name'>{user.name}</span>
         <button className='auth-signout' onClick={signOut}>Sign out</button>
       </div>
     )
@@ -92,7 +88,6 @@ export default function App() {
           <Route path='/puzzle' element={<PuzzlePlay />} />
           <Route path='/daily' element={<DailyPlay />} />
           <Route path='/about' element={<About />} />
-          <Route path='/auth/callback' element={<AuthCallback />} />
           <Route path='/qa' element={<QaDashboard />} />
           <Route path='/qa/render' element={<QaRenderSingle />} />
           <Route path='/qa/render-all' element={<QaRenderBatch />} />

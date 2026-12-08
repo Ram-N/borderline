@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { supabase } from '../lib/supabase';
+import { api } from '../lib/api';
 
 const DAY_LABELS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
 const LS_SCORES_KEY = 'bl_daily_scores';
@@ -38,18 +38,9 @@ export default function DailyCalendar({
 
   function fetchScores() {
     if (user) {
-      supabase
-        .rpc('get_score_history', { limit_count: 90 })
-        .then(({ data, error }) => {
-          if (error) {
-            console.error('get_score_history error:', error);
-            return;
-          }
-          if (!data) return;
-          const map = new Map<string, number>();
-          (data as { date: string; score: number }[]).forEach(r => map.set(r.date, r.score));
-          setScores(map);
-        });
+      api<{ date: string; score: number }[]>('/borderline/history?limit=90')
+        .then(data => setScores(new Map(data.map(r => [r.date, r.score]))))
+        .catch(err => console.error('score history error:', err));
     } else {
       try {
         const raw = JSON.parse(localStorage.getItem(LS_SCORES_KEY) ?? '{}') as Record<string, number>;
@@ -63,11 +54,7 @@ export default function DailyCalendar({
   useEffect(() => {
     fetchScores();
     window.addEventListener('streak-updated', fetchScores);
-    window.addEventListener('profile-ready', fetchScores);
-    return () => {
-      window.removeEventListener('streak-updated', fetchScores);
-      window.removeEventListener('profile-ready', fetchScores);
-    };
+    return () => window.removeEventListener('streak-updated', fetchScores);
   }, [user]);
 
   // Close on outside click or Escape

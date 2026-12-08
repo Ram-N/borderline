@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { supabase } from '../lib/supabase';
+import { api } from '../lib/api';
 
 const DAY_LABELS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
 
@@ -20,28 +20,15 @@ export default function ScoreCalendar() {
   const ref = useRef<HTMLDivElement>(null);
 
   function fetchScores() {
-    supabase
-      .rpc('get_score_history', { limit_count: 90 })
-      .then(({ data, error }) => {
-        if (error) {
-          console.error('get_score_history error:', error);
-          return;
-        }
-        if (!data) return;
-        const map = new Map<string, number>();
-        (data as { date: string; score: number }[]).forEach(r => map.set(r.date, r.score));
-        setScores(map);
-      });
+    api<{ date: string; score: number }[]>('/borderline/history?limit=90')
+      .then(data => setScores(new Map(data.map(r => [r.date, r.score]))))
+      .catch(err => console.error('score history error:', err));
   }
 
   useEffect(() => {
     fetchScores();
     window.addEventListener('streak-updated', fetchScores);
-    window.addEventListener('profile-ready', fetchScores);
-    return () => {
-      window.removeEventListener('streak-updated', fetchScores);
-      window.removeEventListener('profile-ready', fetchScores);
-    };
+    return () => window.removeEventListener('streak-updated', fetchScores);
   }, []);
 
   // Close on outside click or Escape

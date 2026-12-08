@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { supabase } from '../lib/supabase';
+import { api, type Stats } from '../lib/api';
 import { parseSvg } from '../utils/parseSvg';
 import { computeCentroid } from '../utils/computeCentroid';
 import { REGION_CONFIG } from '../data/regionConfig';
@@ -70,22 +70,13 @@ export default function DailyPlay() {
       return;
     }
 
-    Promise.all([
-      supabase
-        .from('daily_attempts')
-        .select('score')
-        .eq('user_id', user.id)
-        .eq('puzzle_date', activeDate)
-        .maybeSingle(),
-      supabase.rpc('get_daily_seed', { query_date: activeDate }),
-    ]).then(([attemptRes, seedRes]) => {
-      if (attemptRes.data?.score != null) {
-        setPreviousScore(attemptRes.data.score);
-      }
-      const seedVal = (seedRes.data as any)?.seed ?? activeDate;
-      setSeed(seedVal);
-      setLoading(false);
-    });
+    api<{ seed: string; score: number | null }>(`/borderline/daily?date=${activeDate}`)
+      .then(({ seed, score }) => {
+        if (score != null) setPreviousScore(score);
+        setSeed(seed);
+      })
+      .catch(() => setSeed(activeDate))
+      .finally(() => setLoading(false));
   }, [user, activeDate]);
 
   // Load world region data (same as "any" mode in PuzzlePlay)
@@ -157,12 +148,9 @@ function AlreadyPlayed({ score, isToday }: { score: number; isToday: boolean }) 
 
   useEffect(() => {
     if (!isToday) return;
-    supabase.rpc('get_user_stats').then(({ data }) => {
-      if (data) {
-        const d = data as unknown as { current_streak: number; max_streak: number };
-        setStreak({ current: d.current_streak, best: d.max_streak });
-      }
-    });
+    api<Stats>('/borderline/stats')
+      .then(d => setStreak({ current: d.current_streak, best: d.max_streak }))
+      .catch(() => {});
   }, [isToday]);
 
   if (isToday) {
@@ -259,15 +247,15 @@ function DailyPuzzleContent({
       return;
     }
 
-    supabase.rpc('submit_daily_attempt', {
-      attempt_date: activeDate,
-      attempt_score: score,
-    }).then(() => {
-      window.dispatchEvent(new Event('streak-updated'));
-      navigate('/results', {
+    api('/borderline/attempts', {
+      method: 'POST',
+      body: JSON.stringify({ date: activeDate, score }),
+    })
+      .then(() => window.dispatchEvent(new Event('streak-updated')))
+      .catch(err => console.error('submit attempt error:', err))
+      .finally(() => navigate('/results', {
         state: { score, total: 15, daily: true, results, correctAnswers },
-      });
-    });
+      }));
   }, [done]);
 
   if (total === 0) return <div>Could not generate daily puzzles.</div>;

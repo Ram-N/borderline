@@ -1,6 +1,11 @@
 import { createContext, useContext, useEffect, useState } from 'react'
-import type { User } from '@supabase/supabase-js'
-import { supabase } from '../lib/supabase'
+import { api } from '../lib/api'
+
+// games-api deliberately returns only an id and first name (players are mostly minors).
+export interface User {
+  id: string
+  name: string
+}
 
 interface AuthContextValue {
   user: User | null
@@ -14,33 +19,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null)
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      setUser(data.session?.user ?? null)
-    })
-
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null)
-    })
-
-    return () => subscription.unsubscribe()
+    api<User | null>('/me').then(setUser).catch(() => setUser(null))
   }, [])
 
-  // Ensure profile row exists (trigger may not have fired for early users)
-  useEffect(() => {
-    if (!user) return
-    supabase.rpc('ensure_profile')
-      .then(() => window.dispatchEvent(new Event('profile-ready')))
-  }, [user])
-
+  // Google returns the player to games-api, which sets the cookie and sends them back here.
   async function signInWithGoogle() {
-    await supabase.auth.signInWithOAuth({
-      provider: 'google',
-      options: { redirectTo: window.location.origin + '/auth/callback' },
+    const { url } = await api<{ url: string }>('/api/auth/sign-in/social', {
+      method: 'POST',
+      body: JSON.stringify({ provider: 'google', callbackURL: window.location.href }),
     })
+    window.location.href = url
   }
 
   async function signOut() {
-    await supabase.auth.signOut()
+    await api('/api/auth/sign-out', { method: 'POST', body: '{}' })
+    setUser(null)
   }
 
   return (
