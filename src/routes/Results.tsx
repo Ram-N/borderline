@@ -3,6 +3,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { useLocation, Link, Navigate } from 'react-router-dom';
 import { api, type Stats } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
+import CommunityStats from '../components/CommunityStats';
 
 const DIFFICULTY_LABELS = ['Tourist', 'Traveler', 'Explorer', 'Cartographer', 'Diplomat'];
 
@@ -180,6 +181,7 @@ export default function Results() {
           <span className='results-score-den'>/ {total}</span>
         </div>
         <p className='results-pct' style={{ color: rating.color }}>{pct}% — {rating.label}</p>
+        {daily && loc.state?.date && <CommunityStats date={loc.state.date} />}
         {daily && results && <DailyBreakdown results={results} score={score} correctAnswers={correctAnswers} />}
         <div className='results-actions'>
           {daily ? (

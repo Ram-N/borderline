@@ -16,6 +16,7 @@ import PuzzleChoices from '../components/PuzzleChoices';
 import TextAnswer from '../components/TextAnswer';
 import ScorePanel from '../components/ScorePanel';
 import TimerBar from '../components/TimerBar';
+import CommunityStats from '../components/CommunityStats';
 
 function todayString(): string {
   const d = new Date();
@@ -124,7 +125,7 @@ export default function DailyPlay() {
 
   // Already played this date
   if (previousScore !== null) {
-    return <AlreadyPlayed score={previousScore} isToday={isToday} />;
+    return <AlreadyPlayed score={previousScore} isToday={isToday} date={activeDate} />;
   }
 
   const dailyTimer = (sessionStorage.getItem('bl_timer') ?? 'regular') as TimerPreset;
@@ -142,7 +143,7 @@ export default function DailyPlay() {
   );
 }
 
-function AlreadyPlayed({ score, isToday }: { score: number; isToday: boolean }) {
+function AlreadyPlayed({ score, isToday, date }: { score: number; isToday: boolean; date: string }) {
   const navigate = useNavigate();
   const [streak, setStreak] = useState<{ current: number; best: number } | null>(null);
 
@@ -164,6 +165,7 @@ function AlreadyPlayed({ score, isToday }: { score: number; isToday: boolean }) 
             Current streak: <strong>{streak.current}</strong> &middot; Best: <strong>{streak.best}</strong>
           </p>
         )}
+        <CommunityStats date={date} />
         <p>Come back tomorrow for a new puzzle.</p>
       </div>
     );
@@ -174,6 +176,7 @@ function AlreadyPlayed({ score, isToday }: { score: number; isToday: boolean }) 
       <h2>Daily Puzzle</h2>
       <p>You already played this puzzle!</p>
       <p className='daily-score'>Score: {score} / 15</p>
+      <CommunityStats date={date} />
       <p>
         <button className='start-btn' onClick={() => navigate('/daily')}>
           Go to today's puzzle
@@ -242,7 +245,7 @@ function DailyPuzzleContent({
     if (!user) {
       saveLocalScore(activeDate, score);
       navigate('/results', {
-        state: { score, total: 15, daily: true, results, correctAnswers },
+        state: { score, total: 15, daily: true, results, correctAnswers, date: activeDate },
       });
       return;
     }
@@ -254,7 +257,7 @@ function DailyPuzzleContent({
       .then(() => window.dispatchEvent(new Event('streak-updated')))
       .catch(err => console.error('submit attempt error:', err))
       .finally(() => navigate('/results', {
-        state: { score, total: 15, daily: true, results, correctAnswers },
+        state: { score, total: 15, daily: true, results, correctAnswers, date: activeDate },
       }));
   }, [done]);
 

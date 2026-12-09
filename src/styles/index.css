@@ -149,6 +149,10 @@ main { max-width: 900px; margin: 0 auto; padding: 16px; }
 /* Daily already-played streak info */
 .daily-streak-info { margin: 12px 0; font-size: 0.95rem; color: #555; }
 .daily-streak-info strong { color: #E65100; }
+.community-stats { margin: 16px 0; padding: 12px 16px; border-radius: 10px; background: #F1F8E9; text-align: center; }
+.community-stats h3 { margin: 0 0 6px; font-size: 0.95rem; color: #33691E; }
+.community-stats p { margin: 4px 0; font-size: 0.95rem; color: #444; }
+.community-stats strong { color: #2E7D32; }
 
 /* Results Page */
 .results-page { display: flex; justify-content: center; padding: 40px 16px; }
