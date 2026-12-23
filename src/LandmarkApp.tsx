@@ -11,6 +11,8 @@ import WhichOneDoesntBelong from './routes/landmark/WhichOneDoesntBelong';
 import BuildTheMap from './routes/landmark/BuildTheMap';
 import ZoomIn from './routes/landmark/ZoomIn';
 import DailyLandmarkSelect from './routes/landmark/DailyLandmarkSelect';
+import AuthButton from './components/AuthButton';
+import AuthGateModal from './components/AuthGateModal';
 
 export default function LandmarkApp() {
   const { pathname } = useLocation();
@@ -29,6 +31,7 @@ export default function LandmarkApp() {
         >
           LandMark
         </Link>
+        <AuthButton />
       </header>
       <main>
         <Routes>
@@ -48,6 +51,7 @@ export default function LandmarkApp() {
           <Route path='/landmark/results' element={<LandMarkResults />} />
         </Routes>
       </main>
+      <AuthGateModal game='LandMark' />
     </div>
   );
 }

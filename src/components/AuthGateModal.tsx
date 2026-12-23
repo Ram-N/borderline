@@ -9,7 +9,7 @@ function isGuest(): boolean {
 }
 
 // First-visit welcome, same as ClueChain's: sign in, or remember the guest choice.
-export default function AuthGateModal() {
+export default function AuthGateModal({ game = 'Borderline' }: { game?: string }) {
   const { user, loading, signInWithGoogle } = useAuth();
   const { pathname } = useLocation();
   const [dismissed, setDismissed] = useState(isGuest);
@@ -25,7 +25,7 @@ export default function AuthGateModal() {
     <div className='auth-gate-overlay'>
       <div className='auth-gate' role='dialog' aria-modal='true' aria-labelledby='auth-gate-title'>
         <div className='auth-gate-header'>
-          <h2 id='auth-gate-title'>Welcome to Borderline</h2>
+          <h2 id='auth-gate-title'>Welcome to {game}</h2>
         </div>
         <div className='auth-gate-body'>
           <p>Sign in to track your streak and progress, or play as a guest.</p>
