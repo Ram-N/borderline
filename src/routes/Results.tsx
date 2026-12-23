@@ -176,7 +176,8 @@ export default function Results() {
     <div className='results-page'>
       <div className='results-card'>
         <h2 className='results-title'>{daily ? 'Daily Puzzle' : 'Results'}</h2>
-        <div className='results-score-ring' style={{ borderColor: rating.color }}>
+        {isPerfect && <div className='perfect-crown' aria-hidden='true'>👑</div>}
+        <div className='results-score-ring' style={{ borderColor: isPerfect ? '#f5b400' : rating.color }}>
           <span className='results-score-num'>{score}</span>
           <span className='results-score-den'>/ {total}</span>
         </div>
