@@ -4,6 +4,7 @@ import { api } from '../lib/api';
 
 const DAY_LABELS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
 const LS_SCORES_KEY = 'bl_daily_scores';
+const MAX_SCORE = 15; // a perfect day gets the golden halo
 
 function toDateKey(d: Date): string {
   const yyyy = d.getFullYear();
@@ -94,6 +95,7 @@ export default function DailyCalendar({
   function scoreClass(dateKey: string): string {
     const s = scores.get(dateKey);
     if (s == null) return '';
+    if (s >= MAX_SCORE) return 'score-high perfect';
     if (s >= 12) return 'score-high';
     if (s >= 8) return 'score-mid';
     return 'score-low';
@@ -132,7 +134,7 @@ export default function DailyCalendar({
           isTooOld
             ? `Only the last ${historyWindowDays} days are available`
             : scores.has(dateKey)
-            ? `Score: ${scores.get(dateKey)}`
+            ? `Score: ${scores.get(dateKey)}${scores.get(dateKey)! >= MAX_SCORE ? ' (perfect!)' : ''}`
             : ''
         }
         onClick={handleClick}
