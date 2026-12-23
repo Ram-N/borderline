@@ -13,6 +13,18 @@ body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial
 .auth-signout:hover { background: rgba(255,255,255,0.2); color: #fff; }
 .auth-signin { font-size: 0.85rem; background: #4CAF50; color: #fff; border: none; border-radius: 6px; padding: 7px 16px; cursor: pointer; font-weight: 600; }
 .auth-signin:hover { background: #43A047; }
+.auth-gate-overlay { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0,0,0,0.5); }
+.auth-gate { width: 100%; max-width: 400px; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+.auth-gate-header { background: #1a1a2e; padding: 20px 24px; text-align: center; }
+.auth-gate-header h2 { margin: 0; font-size: 1.5rem; font-weight: 700; color: #fff; }
+.auth-gate-body { display: flex; flex-direction: column; gap: 20px; padding: 20px 24px 28px; }
+.auth-gate-body p { margin: 0; color: #666; font-size: 0.95rem; line-height: 1.5; text-align: center; }
+.auth-gate-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 12px 20px; border-radius: 8px; font-size: 15px; font-weight: 500; cursor: pointer; border: none; }
+.auth-gate-google { background: #fff; border: 1px solid #dadce0; color: #3c4043; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 12px; }
+.auth-gate-google:hover { background: #f8f9fa; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+.auth-gate-google svg { width: 18px; height: 18px; }
+.auth-gate-guest { background: #f1f3f4; color: #5f6368; }
+.auth-gate-guest:hover { background: #e8eaed; color: #3c4043; }
 main { max-width: 900px; margin: 0 auto; padding: 16px; }
 .map-card { margin: 12px 0; }
 .map-img { width: 100%; height: auto; border: 1px solid #ddd; border-radius: 8px; }

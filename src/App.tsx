@@ -16,6 +16,7 @@ import QaCalendar from './routes/qa/QaCalendar';
 import { useAuth } from './context/AuthContext';
 import StreakBadge from './components/StreakBadge';
 import DailyCalendar from './components/DailyCalendar';
+import AuthGateModal from './components/AuthGateModal';
 // LandMark routes
 import LandMarkHome from './routes/landmark/Home';
 import PinPoint from './routes/landmark/PinPoint';
@@ -120,6 +121,7 @@ export default function App() {
           <Route path='/landmark/results' element={<LandMarkResults />} />
         </Routes>
       </main>
+      <AuthGateModal />
     </div>
   );
 }
