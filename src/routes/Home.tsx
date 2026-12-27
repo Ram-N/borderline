@@ -28,6 +28,8 @@ export default function Home() {
 
   return (
     <div className='home'>
+      {/* Every GenWise splash starts with the brand */}
+      <img src='/brand/genwise-games-on-light.svg' alt='GenWise Games' style={{ display: 'block', height: 28, margin: '0 0 20px' }} />
       <h1>Borderline</h1>
       <p>Can you name a country's neighbors from the map?</p>
 

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <mask id="gap-borderline"><rect width="256" height="256" fill="#fff"/><rect x="10" y="44" width="202" height="202" rx="48" fill="#000"/></mask>
+  <rect x="52" y="18" width="186" height="186" rx="40" fill="#F5B400" transform="rotate(8 145 111)" mask="url(#gap-borderline)"/>
+  <rect x="18" y="52" width="186" height="186" rx="40" fill="#1E88E5"/>
+  <g transform="translate(111 145) scale(0.85) translate(-128 -128)">
+  <rect x="70" y="78" width="116" height="100" rx="16" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M124,78 L112,104 L136,122 L118,148 L130,178" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

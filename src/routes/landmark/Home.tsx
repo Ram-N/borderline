@@ -59,6 +59,8 @@ export default function LandMarkHome() {
 
   return (
     <div className="lm-home">
+      {/* Every GenWise splash starts with the brand */}
+      <img src="/brand/genwise-games-on-light.svg" alt="GenWise Games" style={{ display: 'block', height: 28, margin: '0 0 20px' }} />
       <h1 className="lm-title">LandMark</h1>
 
       <Link to="/landmark/daily" className="lm-daily-cta">
