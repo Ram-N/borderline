@@ -4,7 +4,8 @@ import { useLocation, Link, Navigate } from 'react-router-dom';
 import { api, type Stats } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
 import CommunityStats from '../components/CommunityStats';
-import { shareText } from '../lib/share';
+import type { ShareOptions } from '../lib/share';
+import ShareButtons from '../components/ShareButtons';
 
 const DIFFICULTY_LABELS = ['Tourist', 'Traveler', 'Explorer', 'Cartographer', 'Diplomat'];
 
@@ -18,7 +19,6 @@ function scoreRating(score: number, total: number): { label: string; color: stri
 }
 
 function DailyBreakdown({ results, score, date, correctAnswers }: { results: boolean[]; score: number; date?: string; correctAnswers?: string[] }) {
-  const [copied, setCopied] = useState(false);
   const { user } = useAuth();
   const [streak, setStreak] = useState<number | null>(null);
 
@@ -29,30 +29,14 @@ function DailyBreakdown({ results, score, date, correctAnswers }: { results: boo
       .catch(() => {});
   }, [user]);
 
-  const text = shareText({
+  const shareOptions: ShareOptions = {
     game: 'borderline',
     date,
     score: `${score}/15`,
     perfect: results.every(Boolean),
     grid: results.map((correct) => correct ? '\u{1f7e9}' : '\u{1f7e5}').join(''),
     streak: streak ?? undefined,
-  });
-
-  async function handleCopy() {
-    await navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  }
-
-  async function handleShare() {
-    if (navigator.share) {
-      try {
-        await navigator.share({ text });
-      } catch {
-        // User cancelled — ignore
-      }
-    }
-  }
+  };
 
   return (
     <div className='daily-breakdown'>
@@ -70,22 +54,7 @@ function DailyBreakdown({ results, score, date, correctAnswers }: { results: boo
           </li>
         ))}
       </ul>
-      <div className='results-share-row'>
-        <button
-          className='results-btn results-btn-secondary'
-          onClick={handleCopy}
-        >
-          {copied ? '✓ Copied!' : '📋 Copy results'}
-        </button>
-        {typeof navigator !== 'undefined' && navigator.share && (
-          <button
-            className='results-btn results-btn-secondary'
-            onClick={handleShare}
-          >
-            📤 Share
-          </button>
-        )}
-      </div>
+      <ShareButtons options={shareOptions} />
     </div>
   );
 }

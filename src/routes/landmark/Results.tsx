@@ -1,11 +1,11 @@
-import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import type { WhereIsItRound } from '../../types/landmark/game';
 import type { Difficulty } from '../../types/landmark/game';
 import type { WhereIsRegionRound } from '../../types/landmark/region';
 import { LANDMARK_MAP_CONFIG } from '../../data/landmarkMapConfig';
 import { REGION_MAP_CONFIG } from '../../data/regionMapConfig';
-import { shareText } from '../../lib/share';
+import type { ShareOptions } from '../../lib/share';
+import ShareButtons from '../../components/ShareButtons';
 
 const DIFFICULTY_LABELS: Record<Difficulty, string> = {
   1: 'Tourist',
@@ -49,7 +49,6 @@ function scoreEmoji(pct: number): string {
 export default function LandMarkResults() {
   const location = useLocation();
   const state = location.state as LocationState | null;
-  const [copied, setCopied] = useState(false);
 
   if (!state) {
     return (
@@ -68,29 +67,13 @@ export default function LandMarkResults() {
   const diffLabel = DIFFICULTY_LABELS[difficulty];
   const emoji = scoreEmoji(pct);
 
-  const text = shareText({
+  const shareOptions: ShareOptions = {
     game: 'landmark',
     score: `${totalScore}/${maxScore} pts ${emoji}`,
     perfect: totalScore === maxScore,
     grid: rounds.map((r) => scoreEmoji(r.finalScore ?? 0)).join(''),
     lines: [`${cityLabel} · ${diffLabel}`],
-  });
-
-  async function handleCopy() {
-    await navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  }
-
-  async function handleShare() {
-    if (navigator.share) {
-      try {
-        await navigator.share({ text });
-      } catch {
-        // user cancelled
-      }
-    }
-  }
+  };
 
   return (
     <div className="landmark-results">
@@ -138,16 +121,7 @@ export default function LandMarkResults() {
         </tbody>
       </table>
 
-      <div className="results-share-row" style={{ marginTop: '20px' }}>
-        <button className="results-btn results-btn--secondary" onClick={handleCopy}>
-          {copied ? '✓ Copied!' : '📋 Copy results'}
-        </button>
-        {typeof navigator !== 'undefined' && navigator.share && (
-          <button className="results-btn results-btn--secondary" onClick={handleShare}>
-            📤 Share
-          </button>
-        )}
-      </div>
+      <ShareButtons options={shareOptions} />
 
       <div className="results-actions">
         <Link to="/landmark" className="results-btn">
