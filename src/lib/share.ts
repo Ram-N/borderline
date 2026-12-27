@@ -8,6 +8,8 @@ export interface ShareOptions {
   date?: string;
   grid?: string;
   perfect?: boolean;
+  /** Current daily streak; shown from 2 days up */
+  streak?: number;
   lines?: string[];
   url?: string;
 }
@@ -22,5 +24,6 @@ const PLAY_URL = { borderline: 'https://borderline.genwise.in/daily', landmark: 
 
 export function shareText(o: ShareOptions): string {
   return window.genwiseShare?.text(o)
-    ?? [o.score, o.grid, ...(o.lines ?? []), o.url ?? PLAY_URL[o.game]].filter(Boolean).join('\n');
+    ?? [o.score, o.grid, (o.streak ?? 0) >= 2 && `🔥 ${o.streak}-day streak`, ...(o.lines ?? []), o.url ?? PLAY_URL[o.game]]
+      .filter(Boolean).join('\n');
 }

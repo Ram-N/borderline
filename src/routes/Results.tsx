@@ -35,7 +35,7 @@ function DailyBreakdown({ results, score, date, correctAnswers }: { results: boo
     score: `${score}/15`,
     perfect: results.every(Boolean),
     grid: results.map((correct) => correct ? '\u{1f7e9}' : '\u{1f7e5}').join(''),
-    lines: streak && streak > 1 ? [`🔥 ${streak}-day streak`] : [],
+    streak: streak ?? undefined,
   });
 
   async function handleCopy() {
