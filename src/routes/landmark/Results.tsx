@@ -5,6 +5,7 @@ import type { Difficulty } from '../../types/landmark/game';
 import type { WhereIsRegionRound } from '../../types/landmark/region';
 import { LANDMARK_MAP_CONFIG } from '../../data/landmarkMapConfig';
 import { REGION_MAP_CONFIG } from '../../data/regionMapConfig';
+import { shareText } from '../../lib/share';
 
 const DIFFICULTY_LABELS: Record<Difficulty, string> = {
   1: 'Tourist',
@@ -67,13 +68,16 @@ export default function LandMarkResults() {
   const diffLabel = DIFFICULTY_LABELS[difficulty];
   const emoji = scoreEmoji(pct);
 
-  const shareText =
-    `🗺️ LandMark — ${cityLabel}\n` +
-    `Level: ${diffLabel} · Score: ${totalScore}/${maxScore} pts ${emoji}\n\n` +
-    `Think you can beat that? Try it at landmark.genwise.in`;
+  const text = shareText({
+    game: 'landmark',
+    score: `${totalScore}/${maxScore} pts ${emoji}`,
+    perfect: totalScore === maxScore,
+    grid: rounds.map((r) => scoreEmoji(r.finalScore ?? 0)).join(''),
+    lines: [`${cityLabel} · ${diffLabel}`],
+  });
 
   async function handleCopy() {
-    await navigator.clipboard.writeText(shareText);
+    await navigator.clipboard.writeText(text);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }
@@ -81,7 +85,7 @@ export default function LandMarkResults() {
   async function handleShare() {
     if (navigator.share) {
       try {
-        await navigator.share({ title: 'LandMark', text: shareText });
+        await navigator.share({ text });
       } catch {
         // user cancelled
       }

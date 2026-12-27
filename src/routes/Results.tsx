@@ -4,6 +4,7 @@ import { useLocation, Link, Navigate } from 'react-router-dom';
 import { api, type Stats } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
 import CommunityStats from '../components/CommunityStats';
+import { shareText } from '../lib/share';
 
 const DIFFICULTY_LABELS = ['Tourist', 'Traveler', 'Explorer', 'Cartographer', 'Diplomat'];
 
@@ -16,7 +17,7 @@ function scoreRating(score: number, total: number): { label: string; color: stri
   return { label: 'Keep practicing', color: '#B71C1C' };
 }
 
-function DailyBreakdown({ results, score, correctAnswers }: { results: boolean[]; score: number; correctAnswers?: string[] }) {
+function DailyBreakdown({ results, score, date, correctAnswers }: { results: boolean[]; score: number; date?: string; correctAnswers?: string[] }) {
   const [copied, setCopied] = useState(false);
   const { user } = useAuth();
   const [streak, setStreak] = useState<number | null>(null);
@@ -28,16 +29,17 @@ function DailyBreakdown({ results, score, correctAnswers }: { results: boolean[]
       .catch(() => {});
   }, [user]);
 
-  const shareGrid = results.map((correct) => correct ? '\u{1f7e9}' : '\u{1f7e5}').join('');
-  const now = new Date();
-  const dateStr = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-  const isPerfect = results.every(Boolean);
-  const teaser = isPerfect ? 'Perfect score!' : 'Can you beat my score?';
-  const streakLine = streak && streak > 1 ? `🔥 ${streak}-day streak\n` : '';
-  const shareText = `Borderline Daily — ${dateStr}\n${shareGrid} ${score}/15${isPerfect ? ' ⭐' : ''}\n${streakLine}${teaser}\n${window.location.origin}/daily`;
+  const text = shareText({
+    game: 'borderline',
+    date,
+    score: `${score}/15`,
+    perfect: results.every(Boolean),
+    grid: results.map((correct) => correct ? '\u{1f7e9}' : '\u{1f7e5}').join(''),
+    lines: streak && streak > 1 ? [`🔥 ${streak}-day streak`] : [],
+  });
 
   async function handleCopy() {
-    await navigator.clipboard.writeText(shareText);
+    await navigator.clipboard.writeText(text);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }
@@ -45,7 +47,7 @@ function DailyBreakdown({ results, score, correctAnswers }: { results: boolean[]
   async function handleShare() {
     if (navigator.share) {
       try {
-        await navigator.share({ title: 'Borderline Daily', text: shareText });
+        await navigator.share({ text });
       } catch {
         // User cancelled — ignore
       }
@@ -183,7 +185,7 @@ export default function Results() {
         </div>
         <p className='results-pct' style={{ color: rating.color }}>{pct}% — {rating.label}</p>
         {daily && loc.state?.date && <CommunityStats date={loc.state.date} />}
-        {daily && results && <DailyBreakdown results={results} score={score} correctAnswers={correctAnswers} />}
+        {daily && results && <DailyBreakdown results={results} score={score} date={loc.state?.date} correctAnswers={correctAnswers} />}
         <div className='results-actions'>
           {daily ? (
             <Link to='/' className='results-btn results-btn-primary'>Back to home</Link>
