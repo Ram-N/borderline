@@ -28,8 +28,10 @@ export default function Home() {
 
   return (
     <div className='home'>
-      {/* Every GenWise splash starts with the brand */}
-      <img src='/brand/genwise-games-on-light.svg' alt='GenWise Games' style={{ display: 'block', height: 28, margin: '0 0 20px' }} />
+      {/* Every GenWise splash starts with the brand, linking to the games menu */}
+      <a href='https://games.genwise.in' title='More GenWise Games' style={{ display: 'block', width: 'fit-content', margin: '0 0 20px' }}>
+        <img src='/brand/genwise-games-on-light.svg' alt='GenWise Games' style={{ display: 'block', height: 28 }} />
+      </a>
       <h1>Borderline</h1>
       <p>Can you name a country's neighbors from the map?</p>
 
