@@ -17,6 +17,7 @@ import TextAnswer from '../components/TextAnswer';
 import ScorePanel from '../components/ScorePanel';
 import TimerBar from '../components/TimerBar';
 import CommunityStats from '../components/CommunityStats';
+import { track } from '../lib/track';
 
 function todayString(): string {
   const d = new Date();
@@ -209,6 +210,12 @@ function DailyPuzzleContent({
   const { puzzles, index, total, phase, selected, isCorrect, score, done, results, currentDifficulty, select, next } = engine;
   const isLastPuzzle = index === total - 1;
 
+  // Usage dashboard: the first question was answered, so the player really started (not just opened the page).
+  // games-api ignores a repeat for the same browser and day.
+  useEffect(() => {
+    if (phase === 'reveal' && index === 0) track('start', { game: 'borderline', puzzle_date: activeDate });
+  }, [phase, index, activeDate]);
+
   const onExpire = useCallback(() => select('__timeout__'), [select]);
   const timer = useTimer(timerPreset, onExpire);
 
@@ -241,6 +248,8 @@ function DailyPuzzleContent({
     if (!done) return;
 
     const correctAnswers = puzzles.map(p => countryNames[p.correctAnswer] || p.correctAnswer);
+    // Level N earns N points, so the best score is 1 + 2 + ... + total (15 for 5 questions).
+    track('finish', { game: 'borderline', puzzle_date: activeDate, score, max_score: (total * (total + 1)) / 2 });
 
     if (!user) {
       saveLocalScore(activeDate, score);
